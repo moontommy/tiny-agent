@@ -1,0 +1,22 @@
+[Unit]
+Description=Tiny Agent HTTP API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=tiny-agent
+Group=tiny-agent
+ExecStart=/usr/local/bin/tiny-agent
+Environment=LISTEN_IP=0.0.0.0
+Environment=LISTEN_PORT=8888
+Restart=on-failure
+RestartSec=5s
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target
