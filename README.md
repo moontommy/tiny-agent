@@ -28,6 +28,32 @@ Example request:
 curl http://localhost:8888/info
 ```
 
+## TUI monitor
+
+Run the separate real-time monitor:
+
+```sh
+go run ./cmd/tiny-agent-monitor
+```
+
+By default it connects to `127.0.0.1:8888` and refreshes every 5 seconds.
+Configure it with CLI parameters:
+
+```sh
+go run ./cmd/tiny-agent-monitor --ip 192.168.1.20 --port 8888 --refresh 3
+```
+
+Or copy `monitor.toml.example` to `monitor.toml` and edit it:
+
+```toml
+ip = "127.0.0.1"
+port = 8888
+refresh = 5
+```
+
+The monitor automatically reads `./monitor.toml`. Use `--config path/to/file.toml`
+for another file. CLI values override TOML values. Press `q` or `Ctrl+C` to exit.
+
 ## Build
 
 ```sh
